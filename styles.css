@@ -91,7 +91,7 @@ svg { flex-shrink: 0; }
 .hero h1 { max-width: 640px; margin: 0 0 clamp(12px, 1.6vw, 16px); font-size: 56px; font-weight: var(--weight-big); line-height: 1.07; }
 .hero h1 .h1-poppins { font-family: "Poppins", sans-serif; font-weight: 700; }
 .hero h1 .h1-baskerville { font-family: "Libre Baskerville", Georgia, serif; font-weight: 700; font-size: .92em; }
-.hero h1 span { color: var(--sun); display: block; max-width: 560px; margin-top: clamp(6px, .8vw, 8px); font-size: .7em; line-height: 1.12; text-wrap: balance; }
+.hero h1 span { color: var(--sun); display: block; max-width: 520px; margin-top: clamp(8px, 1vw, 12px); font-size: .5em; line-height: 1.12; text-wrap: balance; }
 .hero-subtitle { max-width: 415px; margin-bottom: clamp(18px, 2.2vw, 24px); font-size: 17px; line-height: 1.65; }
 .booking-large { height: 52px; padding-inline: 25px; font-size: 14px; }
 .hero-trust { flex-wrap: wrap; gap: clamp(12px, 2vw, 22px); margin-top: clamp(14px, 1.8vw, 18px); font-size: 11px; display: flex; }
@@ -215,6 +215,7 @@ svg { flex-shrink: 0; }
   .hero { --ticker-h: 41px; }
   .hero::after { background: linear-gradient(90deg, var(--photo-shade), color-mix(in oklch, var(--photo-shade) 55%, transparent)); }
   .hero h1 { max-width: 360px; font-size: 37px; line-height: 1.12; }
+  .hero h1 span { font-size: .52em; line-height: 1.25; }
   .hero .eyebrow { letter-spacing: 1.5px; font-size: 9px; }
   .hero-subtitle { max-width: 300px; font-size: 14px; }
   .booking-large { height: 49px; padding-inline: 19px; font-size: 12px; }
