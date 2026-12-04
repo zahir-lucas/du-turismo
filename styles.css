@@ -81,10 +81,10 @@ svg { flex-shrink: 0; }
 
 /* Hero (topo com foto) */
 .hero, .hero h1, .hero .btn { font-family: var(--font-hero); }
-.hero { min-height: 660px; background: var(--primary); color: var(--on-photo); align-items: center; display: flex; position: relative; overflow: hidden; }
+.hero { min-height: 620px; background: var(--primary); color: var(--on-photo); align-items: center; display: flex; position: relative; overflow: hidden; }
 .hero-photo { object-fit: cover; object-position: center 55%; width: 100%; height: 100%; position: absolute; inset: 0; }
 .hero::after { content: ""; background: linear-gradient(90deg, var(--photo-shade), var(--photo-clear)); position: absolute; inset: 0; }
-.hero-content { z-index: 1; padding-block: 65px; position: relative; }
+.hero-content { z-index: 1; padding-block: 48px 76px; position: relative; }
 .eyebrow { text-transform: uppercase; letter-spacing: 2px; align-items: center; gap: 8px; font-size: 11px; font-weight: var(--weight-small); display: flex; }
 .hero .eyebrow { color: var(--on-photo); margin-bottom: 22px; }
 .hero h1 { max-width: 640px; margin: 0 0 22px; font-size: 56px; font-weight: var(--weight-big); line-height: 1.07; }
@@ -93,8 +93,7 @@ svg { flex-shrink: 0; }
 .booking-large { height: 52px; padding-inline: 25px; font-size: 14px; }
 .hero-trust { flex-wrap: wrap; gap: 24px; margin-top: 26px; font-size: 11px; display: flex; }
 .hero-trust span { align-items: center; gap: 7px; display: flex; }
-.photo-credit { z-index: 1; opacity: .8; font-size: 10px; position: absolute; bottom: 16px; right: 25px; }
-.hero-location { z-index: 1; align-items: center; gap: 7px; font-size: 12px; display: flex; position: absolute; bottom: 46px; right: 50px; }
+.photo-credit { z-index: 1; opacity: .8; font-size: 10px; position: absolute; bottom: 58px; right: 25px; }
 
 /* Seções */
 .section { padding-block: 80px; }
@@ -211,7 +210,6 @@ svg { flex-shrink: 0; }
   .container-du { width: calc(100% - 48px); }
   .hero h1 { font-size: 50px; }
   .tour-grid, .benefit-grid { grid-template-columns: repeat(2, 1fr); }
-  .hero-location { right: 25px; }
   .faq-layout { gap: 40px; }
 }
 
@@ -237,8 +235,7 @@ svg { flex-shrink: 0; }
   .booking-large { height: 49px; padding-inline: 19px; font-size: 12px; }
   .hero-trust { gap: 12px; max-width: 330px; font-size: 9px; }
   .hero-trust svg { width: 13px; }
-  .hero-location { font-size: 10px; bottom: 28px; left: 20px; right: auto; }
-  .photo-credit { font-size: 8px; bottom: 12px; right: 16px; }
+  .photo-credit { font-size: 8px; bottom: 50px; right: 16px; }
   .section { padding-block: 52px; }
   .hero + .section { padding-top: 35px; }
   .section-heading h2 { font-size: 30px; }
@@ -274,6 +271,23 @@ svg { flex-shrink: 0; }
   .mobile-booking button { width: 100%; height: 45px; }
 }
 
+
+
+/* ---------- Letreiro digital (base do hero) ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ticker { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; overflow: hidden; background: var(--gold); color: var(--navy); border-top: 1px solid rgb(255 255 255 / .35); transition: background-color .4s ease; }
+.ticker-track { display: flex; width: max-content; animation: ticker 45s linear infinite; }
+.ticker-group { display: flex; align-items: center; flex: none; }
+.ticker-item { padding: 13px 0; font-size: 15px; font-weight: var(--weight-big); white-space: nowrap; }
+.ticker-dot { padding-inline: 28px; font-size: 12px; opacity: .7; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker:hover { background: #EDC874; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+@media (max-width: 700px) {
+  .ticker-item { padding: 10px 0; font-size: 13px; }
+  .ticker-dot { padding-inline: 20px; }
+  .ticker-track { animation-duration: 35s; }
+}
 
 /* ---------- 9. Efeitos animados (desktop e celular) ---------- */
 
