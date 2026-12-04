@@ -6,7 +6,8 @@ Clonada do projeto Lovable "Screenshot to Pixel" em 04/12/2026 e reescrita como 
 ## Arquivos
 - `index.html` — todo o conteúdo, seção por seção (comentários marcam cada uma)
 - `styles.css` — estilos; cores no topo em `:root`; responsivo em `@media (max-width: 1000px)` e `(max-width: 700px)`
-- `script.js` — botões de WhatsApp, animação ao rolar, ano do rodapé
+- `script.js` — botões de WhatsApp, animações ao rolar (cards em sequência, barra de progresso, cabeçalho que encolhe, barra de reserva no celular), ano do rodapé
+- Animações: seção 9 do `styles.css`; todas desligam com "reduzir movimento" do sistema
 - `media/` — fotos (ver `media/LEIA-ME.txt`)
 
 ## Identidade

@@ -31,5 +31,43 @@ const observador = new IntersectionObserver(
 );
 document.querySelectorAll(".scroll-enter").forEach((el) => observador.observe(el));
 
+// 3b) Cards entram um de cada vez: cada filho das grades ganha um
+//     número (--i) que o CSS usa para atrasar a animação.
+document
+  .querySelectorAll(".transfer-grid, .tour-grid, .benefit-grid, .social-grid, .steps")
+  .forEach((grade) => {
+    [...grade.children].forEach((card, indice) => {
+      card.classList.add("stagger-item");
+      card.style.setProperty("--i", indice);
+      observador.observe(card);
+    });
+  });
+
+// 5) Ao rolar: barra dourada de progresso e cabeçalho que encolhe.
+//    requestAnimationFrame junta várias rolagens em um só desenho por quadro.
+const barra = document.querySelector(".scroll-progress");
+const cabecalho = document.querySelector(".site-header");
+let agendado = false;
+function aoRolar() {
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  const progresso = total > 0 ? window.scrollY / total : 0;
+  barra.style.setProperty("--progress", progresso.toFixed(4));
+  cabecalho.classList.toggle("is-scrolled", window.scrollY > 40);
+  agendado = false;
+}
+window.addEventListener("scroll", () => {
+  if (!agendado) { agendado = true; requestAnimationFrame(aoRolar); }
+}, { passive: true });
+aoRolar();
+
+// 6) Celular: a barra fixa "Reservar" só sobe quando o botão do topo
+//    sai da tela, para não esconder a foto logo de cara.
+const botaoDoTopo = document.querySelector(".hero .booking-large");
+if (botaoDoTopo) {
+  new IntersectionObserver(([entrada]) => {
+    document.body.classList.toggle("show-bar", !entrada.isIntersecting);
+  }).observe(botaoDoTopo);
+}
+
 // 4) Ano do rodapé sempre atualizado.
 document.getElementById("ano").textContent = new Date().getFullYear();
