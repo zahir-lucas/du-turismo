@@ -11,7 +11,7 @@ Clonada do projeto Lovable "Screenshot to Pixel" em 04/12/2026 e reescrita como 
 - `media/` — fotos (ver `media/LEIA-ME.txt`)
 
 ## Identidade
-- Fontes: Outfit (títulos) e DM Sans (texto), via Google Fonts
+- Fontes: Montserrat (primeira seção/hero, `--font-hero`), Outfit (títulos) e DM Sans (texto), via Google Fonts
 - Azul-marinho `#0F2447` (`--navy`/`--primary`), dourado `#E4B95B` (`--gold`/`--action`/`--sun`), azul clarinho `--secondary` (fundos), verde `--whatsapp`
 
 ## Como funcionam os botões de WhatsApp
