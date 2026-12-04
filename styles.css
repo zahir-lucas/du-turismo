@@ -1,0 +1,269 @@
+/* =========================================================
+   DU Turismo — estilos da landing page
+   Copiado do projeto Lovable "Screenshot to Pixel" (dez/2026)
+   e reescrito como CSS puro (sem Tailwind).
+   ========================================================= */
+
+/* ---------- 1. Cores e fontes (tokens) ---------- */
+:root {
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Outfit", sans-serif;
+
+  --background: oklch(98.9% .006 90);
+  --foreground: oklch(28% .037 190);
+  --card: oklch(100% 0 0);
+  --primary: oklch(43% .082 192);            /* verde-petróleo */
+  --primary-foreground: oklch(100% 0 0);
+  --secondary: oklch(95.4% .024 181);        /* verde-água clarinho */
+  --muted-foreground: oklch(52% .025 187);
+  --action: oklch(70% .177 37);              /* laranja dos botões */
+  --action-hover: oklch(64% .18 35);
+  --action-foreground: oklch(100% 0 0);
+  --border: oklch(90% .015 180);
+  --sun: oklch(88% .15 85);                  /* amarelo de destaque */
+  --on-photo: oklch(100% 0 0);
+  --whatsapp: oklch(62% .17 151);
+  --photo-shade: oklch(20% .045 195 / .66);
+  --photo-clear: oklch(20% .045 195 / .05);
+  --shadow-soft: 0 8px 28px oklch(25% .04 185 / .07);
+}
+
+/* ---------- 2. Base ---------- */
+*, ::before, ::after { border: 0 solid var(--border); box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 30px; -webkit-text-size-adjust: 100%; }
+body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); margin: 0; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: 0; }
+h3 { margin: 0; font-size: inherit; }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; cursor: pointer; }
+svg { flex-shrink: 0; }
+
+/* Utilitários que vieram do Tailwind */
+.justify-center { justify-content: center; }
+.mb-4 { margin-bottom: 1rem; }
+.mt-6 { margin-top: 1.5rem; }
+
+/* ---------- 3. Botões (antes eram do shadcn/ui) ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; white-space: nowrap; border-radius: 6px; font-size: 14px; font-weight: 600; line-height: 20px; height: 36px; padding: 8px 16px; transition: background-color .15s, color .15s; }
+.btn svg { width: 16px; height: 16px; pointer-events: none; }
+.btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.btn-action { background: var(--action); color: var(--action-foreground); box-shadow: 0 1px 3px rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1); }
+.btn-action:hover { background: var(--action-hover); }
+.btn-outline { border: 1px solid color-mix(in oklch, var(--primary) 25%, transparent); color: var(--primary); }
+.btn-outline:hover { background: var(--secondary); }
+.btn-link { height: auto; padding: 0; color: var(--primary); font-size: 12px; font-weight: 500; }
+.btn-link:hover { text-decoration: underline; }
+
+/* ---------- 4. Layout geral ---------- */
+.container-du { width: min(1180px, 100% - 80px); margin-inline: auto; }
+
+/* Cabeçalho */
+.site-header { background: var(--card); align-items: center; height: 90px; display: flex; }
+.header-inner { justify-content: space-between; align-items: center; gap: 30px; display: flex; }
+.brand { color: var(--primary); align-items: center; gap: 10px; display: flex; }
+.brand-symbol { border: 2px solid var(--primary); border-radius: 50%; place-items: center; width: 44px; height: 44px; display: grid; }
+.brand-name { font-family: var(--font-display); font-size: 27px; font-weight: 800; line-height: 1; }
+.brand-name span { font-size: 22px; font-weight: 500; }
+.brand-caption { text-transform: uppercase; letter-spacing: 2px; margin-top: 5px; font-size: 9px; }
+.desktop-nav { gap: 30px; font-size: 13px; font-weight: 500; display: flex; }
+.desktop-nav a:hover { color: var(--primary); }
+
+/* Hero (topo com foto) */
+.hero { min-height: 660px; background: var(--primary); color: var(--on-photo); align-items: center; display: flex; position: relative; overflow: hidden; }
+.hero-photo { object-fit: cover; object-position: center 55%; width: 100%; height: 100%; position: absolute; inset: 0; }
+.hero::after { content: ""; background: linear-gradient(90deg, var(--photo-shade), var(--photo-clear)); position: absolute; inset: 0; }
+.hero-content { z-index: 1; padding-block: 65px; position: relative; }
+.eyebrow { text-transform: uppercase; letter-spacing: 2px; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; display: flex; }
+.hero .eyebrow { color: var(--on-photo); margin-bottom: 22px; }
+.hero h1 { max-width: 640px; margin: 0 0 22px; font-size: 58px; font-weight: 600; line-height: 1.07; }
+.hero h1 span { color: var(--sun); }
+.hero-subtitle { max-width: 415px; margin-bottom: 30px; font-size: 17px; line-height: 1.65; }
+.booking-large { height: 52px; padding-inline: 25px; font-size: 14px; }
+.hero-trust { flex-wrap: wrap; gap: 24px; margin-top: 26px; font-size: 11px; display: flex; }
+.hero-trust span { align-items: center; gap: 7px; display: flex; }
+.photo-credit { z-index: 1; opacity: .8; font-size: 10px; position: absolute; bottom: 16px; right: 25px; }
+.hero-location { z-index: 1; align-items: center; gap: 7px; font-size: 12px; display: flex; position: absolute; bottom: 46px; right: 50px; }
+
+/* Seções */
+.section { padding-block: 80px; }
+.section-heading { margin-bottom: 32px; }
+.section-heading .eyebrow { color: var(--primary); margin-bottom: 12px; }
+.section-heading h2 { margin: 0 0 12px; font-size: 38px; font-weight: 600; line-height: 1.2; }
+.section-heading p { color: var(--muted-foreground); margin: 0; font-size: 14px; line-height: 1.7; }
+.heading-row { justify-content: space-between; align-items: end; gap: 20px; display: flex; }
+.heading-note { color: var(--muted-foreground); align-items: center; gap: 7px; padding-bottom: 5px; font-size: 12px; display: flex; }
+.center-heading { text-align: center; }
+.center-heading .eyebrow { justify-content: center; }
+
+/* Transfers */
+.transfer-grid { grid-template-columns: repeat(3, 1fr); gap: 22px; display: grid; }
+.transfer-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 25px; position: relative; }
+.transfer-top { justify-content: space-between; align-items: center; margin-bottom: 19px; display: flex; }
+.icon-tile { background: var(--secondary); width: 45px; height: 45px; color: var(--primary); border-radius: 8px; place-items: center; display: grid; }
+.tag { color: var(--primary); background: var(--secondary); border-radius: 4px; padding: 5px 9px; font-size: 10px; font-weight: 600; }
+.transfer-card h3 { margin-bottom: 9px; font-size: 21px; font-weight: 600; }
+.transfer-card p { color: var(--muted-foreground); min-height: 48px; margin-bottom: 21px; font-size: 13px; line-height: 1.75; }
+.transfer-card .transfer-button { justify-content: space-between; width: 100%; height: 42px; font-size: 12px; }
+
+/* Passeios */
+.tours-section { background: var(--secondary); }
+.tour-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; display: grid; }
+.tour-card { background: var(--card); box-shadow: var(--shadow-soft); border-radius: 8px; overflow: hidden; }
+.tour-image-wrap { height: 210px; position: relative; overflow: hidden; background: var(--secondary); }
+.tour-image { object-fit: cover; width: 100%; height: 100%; transition: transform .5s; }
+.tour-card:hover .tour-image { transform: scale(1.04); }
+.popular { background: var(--sun); border-radius: 4px; align-items: center; gap: 5px; padding: 6px 9px; font-size: 10px; font-weight: 700; display: flex; position: absolute; top: 14px; left: 14px; }
+.tour-body { padding: 21px; }
+.tour-body h3 { margin: 0 0 6px; font-size: 23px; font-weight: 600; }
+.tour-body p { color: var(--muted-foreground); min-height: 39px; font-size: 12px; line-height: 1.6; }
+.tour-detail { color: var(--muted-foreground); align-items: center; gap: 6px; margin-top: 11px; font-size: 11px; display: flex; }
+.tour-body .tour-button { width: 100%; height: 41px; margin-top: 22px; font-size: 11px; }
+.section-footnote { text-align: center; color: var(--muted-foreground); margin-top: 24px; font-size: 11px; }
+
+/* Faixa da excursão */
+.excursion { background: var(--primary); color: var(--primary-foreground); padding-block: 43px; }
+.excursion-inner { justify-content: space-between; align-items: center; gap: 28px; display: flex; }
+.excursion-date { border-right: 1px solid color-mix(in oklch, var(--on-photo) 30%, transparent); padding-right: 26px; font-family: var(--font-display); font-size: 45px; line-height: 1; }
+.excursion-date small { letter-spacing: 2px; margin-top: 10px; font-size: 11px; display: block; }
+.excursion-copy { flex: 1 1 0%; }
+.excursion-copy .eyebrow { color: var(--sun); font-size: 10px; }
+.excursion-copy h2 { margin: 10px 0; font-size: 27px; font-weight: 500; }
+.excursion-copy p { opacity: .8; font-size: 12px; }
+
+/* Benefícios */
+.benefit-grid { grid-template-columns: repeat(4, 1fr); gap: 35px; margin-top: 40px; display: grid; }
+.benefit-grid h3 { margin: 17px 0 9px; font-size: 18px; font-weight: 600; }
+.benefit-grid p { color: var(--muted-foreground); font-size: 13px; line-height: 1.8; }
+
+/* Memórias (provas sociais) */
+.social-section { border-top: 1px solid var(--border); }
+.social-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; display: grid; }
+.social-placeholder { border: 1px dashed var(--border); background: var(--secondary); height: 245px; color: var(--muted-foreground); border-radius: 8px; flex-direction: column; justify-content: center; align-items: center; gap: 15px; font-size: 13px; display: flex; }
+.social-placeholder span { font-size: 10px; }
+.testimonial-placeholder { border: 1px solid var(--border); color: var(--muted-foreground); border-radius: 8px; align-items: center; gap: 12px; margin-top: 18px; padding: 23px; font-size: 12px; display: flex; }
+
+/* 3 passos */
+.steps-band { background: var(--secondary); }
+.steps { text-align: center; grid-template-columns: repeat(3, 1fr); gap: 55px; display: grid; }
+.step-number { border: 1px solid var(--primary); width: 42px; height: 42px; color: var(--primary); font-family: var(--font-display); border-radius: 50%; place-items: center; margin: 0 auto 18px; font-size: 20px; display: grid; }
+.steps h3 { margin-bottom: 9px; font-size: 20px; font-weight: 500; }
+.steps p { color: var(--muted-foreground); font-size: 12px; line-height: 1.7; }
+
+/* Dúvidas (FAQ) — agora com <details>, sem JavaScript */
+.faq-layout { grid-template-columns: 1fr 1.35fr; gap: 90px; display: grid; }
+.faq-item { border-bottom: 1px solid var(--border); }
+.acc-trigger { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 12px; padding-block: 16px; font-size: 14px; font-weight: 500; cursor: pointer; list-style: none; text-align: left; }
+.acc-trigger::-webkit-details-marker { display: none; }
+.acc-trigger:hover { text-decoration: underline; }
+.acc-trigger svg { width: 16px; height: 16px; color: var(--muted-foreground); transition: transform .2s; }
+.faq-item[open] .acc-trigger svg { transform: rotate(180deg); }
+.faq-answer { color: var(--muted-foreground); line-height: 1.8; font-size: 14px; padding-bottom: 16px; }
+
+/* CTA final */
+.final-cta { background: var(--primary); color: var(--primary-foreground); text-align: center; padding: 65px 20px; }
+.final-cta h2 { max-width: 570px; margin: 0 auto 16px; font-size: 40px; font-weight: 500; line-height: 1.2; }
+.final-cta p { opacity: .8; margin-bottom: 25px; font-size: 14px; }
+
+/* Rodapé */
+.footer { background: var(--card); padding: 42px 0 22px; }
+.footer-top { justify-content: space-between; align-items: center; gap: 25px; padding-bottom: 30px; display: flex; }
+.footer-links { flex-wrap: wrap; gap: 25px; font-size: 12px; display: flex; }
+.footer-links a, .footer-links span { align-items: center; gap: 7px; display: flex; }
+.footer-bottom { border-top: 1px solid var(--border); color: var(--muted-foreground); justify-content: space-between; padding-top: 20px; font-size: 10px; display: flex; }
+
+/* Botão flutuante do WhatsApp e barra fixa no celular */
+.whatsapp-float { z-index: 20; background: var(--whatsapp); width: 56px; height: 56px; padding: 0; color: var(--on-photo); box-shadow: var(--shadow-soft); border-radius: 50%; animation: pulse-soft 3s ease infinite; position: fixed; bottom: 26px; right: 26px; }
+.whatsapp-float svg { width: 28px; height: 28px; }
+.mobile-booking { display: none; }
+
+/* ---------- 5. Animações ---------- */
+.reveal { animation: fade-up .7s ease both; }
+.scroll-enter { opacity: 0; transition: opacity .6s, transform .6s; transform: translateY(16px); }
+.scroll-visible { opacity: 1; transform: translateY(0); }
+@keyframes fade-up {
+  0% { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-soft {
+  50% { box-shadow: 0 0 0 9px color-mix(in oklch, var(--whatsapp) 13%, transparent); }
+}
+
+/* ---------- 6. Telas grandes ---------- */
+@media (min-width: 1500px) {
+  .hero { min-height: 710px; }
+}
+
+/* ---------- 7. Tablet ---------- */
+@media (max-width: 1000px) {
+  .desktop-nav { gap: 18px; }
+  .container-du { width: calc(100% - 48px); }
+  .hero h1 { font-size: 50px; }
+  .tour-grid, .benefit-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-location { right: 25px; }
+  .faq-layout { gap: 40px; }
+}
+
+/* ---------- 8. Celular ---------- */
+@media (max-width: 700px) {
+  .container-du { width: calc(100% - 40px); }
+  .site-header { height: 73px; }
+  .desktop-nav, .header-booking { display: none; }
+  .brand-name { font-size: 24px; }
+  .brand-name span { font-size: 19px; }
+  .brand-symbol { width: 38px; height: 38px; }
+  .header-inner::after { content: "MORRO DE SÃO PAULO · BA"; letter-spacing: 1px; text-align: right; max-width: 100px; color: var(--muted-foreground); font-size: 8px; }
+  .hero { align-items: center; min-height: 570px; }
+  .hero-photo { object-position: 60% center; }
+  .hero::after { background: linear-gradient(90deg, var(--photo-shade), color-mix(in oklch, var(--photo-shade) 55%, transparent)); }
+  .hero-content { padding: 35px 0 65px; }
+  .hero h1 { max-width: 360px; font-size: 37px; line-height: 1.12; }
+  .hero .eyebrow { letter-spacing: 1.5px; font-size: 9px; }
+  .hero-subtitle { max-width: 300px; font-size: 14px; }
+  .booking-large { height: 49px; padding-inline: 19px; font-size: 12px; }
+  .hero-trust { gap: 12px; max-width: 330px; font-size: 9px; }
+  .hero-trust svg { width: 13px; }
+  .hero-location { font-size: 10px; bottom: 28px; left: 20px; right: auto; }
+  .photo-credit { font-size: 8px; bottom: 12px; right: 16px; }
+  .section { padding-block: 52px; }
+  .hero + .section { padding-top: 35px; }
+  .section-heading h2 { font-size: 30px; }
+  .section-heading p { font-size: 13px; }
+  .heading-row { display: block; }
+  .heading-note { margin-top: 15px; }
+  .transfer-grid { grid-template-columns: 1fr; gap: 14px; }
+  .transfer-card { padding: 22px; }
+  .transfer-card p { min-height: 0; }
+  .tour-grid { grid-template-columns: 1fr; gap: 22px; }
+  .tour-image-wrap { height: 230px; }
+  .tour-body { padding: 23px; }
+  .tour-body p { min-height: 0; }
+  .tour-body .tour-button { font-size: 12px; }
+  .excursion-inner { flex-wrap: wrap; gap: 20px; }
+  .excursion-date { padding-right: 18px; font-size: 38px; }
+  .excursion-copy h2 { font-size: 22px; }
+  .excursion-inner > .booking-large { width: 100%; }
+  .benefit-grid { gap: 25px 20px; }
+  .benefit-grid h3 { font-size: 17px; }
+  .benefit-grid p { font-size: 12px; }
+  .social-grid { grid-template-columns: 1fr; }
+  .social-placeholder { height: 210px; }
+  .steps { grid-template-columns: 1fr; gap: 25px; }
+  .faq-layout { grid-template-columns: 1fr; gap: 0; }
+  .final-cta h2 { font-size: 31px; }
+  .footer-top { flex-direction: column; align-items: start; }
+  .footer-links { flex-direction: column; gap: 16px; }
+  .footer-bottom { flex-direction: column; gap: 12px; }
+  .footer { padding-bottom: 105px; }
+  .whatsapp-float { width: 49px; height: 49px; bottom: 90px; right: 18px; }
+  .mobile-booking { z-index: 19; padding: 11px 20px max(11px, env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--border); display: block; position: fixed; bottom: 0; left: 0; right: 0; }
+  .mobile-booking button { width: 100%; height: 45px; }
+}
+
+/* Quem prefere menos movimento no sistema */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scroll-enter { opacity: 1; transform: none; }
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+}

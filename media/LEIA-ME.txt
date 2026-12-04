@@ -1,0 +1,21 @@
+FOTOS DA PÁGINA
+===============
+Coloque nesta pasta (media/) as 5 fotos abaixo, com estes nomes exatos.
+Elas vieram do projeto no Lovable. Para baixar: abra cada link no navegador,
+clique com o botão direito na imagem > "Salvar imagem como..." e salve aqui.
+
+Base: https://id-preview--09883dd6-ac4b-476a-bf08-08bc74d91c75.lovable.app
+
+tropical-coast.jpg  (foto do topo / hero)
+  /__l5e/assets-v1/0d57ff53-f047-4ff3-823b-33acd1491405/tropical-coast.jpg
+island.jpg          (passeio Volta à Ilha)
+  /__l5e/assets-v1/546a8af2-c785-4083-a7f5-573215e19936/island.jpg
+palms.jpg           (passeio Garapuá)
+  /__l5e/assets-v1/cc09154a-4b94-4982-848c-e29e05f4146e/palms.jpg
+sea.jpg             (passeio Boipeba)
+  /__l5e/assets-v1/77b9ab61-488a-4420-bfcb-35063dd5065e/sea.jpg
+beach.jpg           (passeio Gamboa)
+  /__l5e/assets-v1/2bc903db-133b-4975-b513-640e183bd39a/beach.jpg
+
+São fotos ILUSTRATIVAS. O ideal é trocar por fotos reais da DU Turismo
+(ou das suas filmagens com drone) mantendo os mesmos nomes de arquivo.

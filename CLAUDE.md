@@ -1,0 +1,30 @@
+# DU Turismo — landing page
+
+Landing page de alta conversão da **DU Turismo** (@duturismo_msp): passeios, transfers e excursões em Morro de São Paulo – BA.
+Clonada do projeto Lovable "Screenshot to Pixel" em 04/12/2026 e reescrita como site estático (HTML + CSS + JS puro, sem build).
+
+## Arquivos
+- `index.html` — todo o conteúdo, seção por seção (comentários marcam cada uma)
+- `styles.css` — estilos; cores no topo em `:root`; responsivo em `@media (max-width: 1000px)` e `(max-width: 700px)`
+- `script.js` — botões de WhatsApp, animação ao rolar, ano do rodapé
+- `media/` — fotos (ver `media/LEIA-ME.txt`)
+
+## Identidade
+- Fontes: Outfit (títulos) e DM Sans (texto), via Google Fonts
+- Verde-petróleo `--primary`, verde-água `--secondary`, laranja `--action` (botões), amarelo `--sun` (destaques), verde `--whatsapp`
+
+## Como funcionam os botões de WhatsApp
+Qualquer elemento com `data-whats="mensagem"` abre `wa.me/<número>?text=<mensagem>`. O número fica em `WHATSAPP_NUMERO` no `script.js`.
+
+## Pendências / placeholders
+- [ ] `WHATSAPP_NUMERO` vazio no `script.js` — preencher com o número real
+- [ ] Fotos em `media/` são ilustrativas (vindas do Lovable) — trocar por fotos reais/drone
+- [ ] Seção "Memórias de quem viveu" (#memorias): 3 blocos de foto/vídeo e 3 depoimentos são placeholders — substituir pelas provas sociais reais
+- [ ] Excursão de 10/12: confirmar destino e data
+- [ ] Passeios: duração e inclusões estão "a confirmar"
+
+## Diferenças em relação ao Lovable
+- O FAQ usava o componente Accordion (React/Radix); agora usa `<details>`/`<summary>`, que abre e fecha sem JavaScript.
+- Os botões eram componentes shadcn/Tailwind; viraram as classes `.btn`, `.btn-action`, `.btn-outline`, `.btn-link`.
+- Só a mensagem dos passeios ("Olá! Vim pelo site e quero reservar o passeio: X") veio do código original; as mensagens dos outros botões foram escritas na cópia (NOTA: texto estimado).
+- O selo "Edit with Lovable" foi removido.

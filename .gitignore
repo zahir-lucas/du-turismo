@@ -1,0 +1,5 @@
+# Vídeos originais pesados (guarde só as versões otimizadas)
+media/*-original.*
+*.mov
+.DS_Store
+Thumbs.db
