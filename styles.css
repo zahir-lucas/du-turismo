@@ -218,7 +218,8 @@ svg { flex-shrink: 0; }
   .brand-name { font-size: 24px; }
   .brand-name span { font-size: 19px; }
   .brand-logo { width: 50px; height: 50px; }
-  .brand-caption { letter-spacing: 1px; font-size: 8px; white-space: nowrap; }
+  .brand-caption { letter-spacing: 1px; font-size: 8px; line-height: 1.5; }
+  .brand-caption span { display: block; white-space: nowrap; }
   .site-header.is-scrolled .brand-logo { width: 44px; height: 44px; }
   .header-inner::after { content: "MORRO DE SÃO PAULO · BA"; letter-spacing: 1px; text-align: right; max-width: 100px; color: var(--muted-foreground); font-size: 8px; }
   .hero { align-items: center; min-height: 570px; }
