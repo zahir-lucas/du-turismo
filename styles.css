@@ -388,6 +388,10 @@ svg { flex-shrink: 0; }
 .tour-modal-incl p:last-child { margin: 0; }
 .tour-modal strong { font-weight: 700; }
 .tour-modal-cta { width: 100%; height: 48px; margin-top: 20px; gap: 10px; border-radius: 999px; background: linear-gradient(100deg, #F3DC9A 0%, #E4B95B 50%, #C99B3A 100%); color: var(--navy); font-weight: 700; }
+.tour-modal-checks { margin-top: 16px; }
+.tour-modal-checks li > span:first-child { color: #B8923A; font-weight: 700; }
+.tour-modal-ideal { margin: 16px 0 0 !important; color: var(--navy) !important; font-weight: 500; }
+.tour-modal-alert { margin: 14px 0 0 !important; font-size: 13px; color: var(--navy) !important; font-weight: 700; }
 body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   .tour-modal { width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 18px 18px 0 0; }
