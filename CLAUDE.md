@@ -18,7 +18,7 @@ Clonada do projeto Lovable "Screenshot to Pixel" em 04/12/2026 e reescrita como 
 Qualquer elemento com `data-whats="mensagem"` abre `wa.me/<número>?text=<mensagem>`. O número fica em `WHATSAPP_NUMERO` no `script.js`.
 
 ## Pendências / placeholders
-- [ ] `WHATSAPP_NUMERO` vazio no `script.js` — preencher com o número real
+- [x] WhatsApp: (75) 98710-5253 → `WHATSAPP_NUMERO = "5575987105253"` no `script.js`; o letreiro do hero é um link direto (`<a href="https://wa.me/...">`) com a mensagem "Olá, quero saber sobre as casas para virada."
 - [ ] Fotos em `media/` são ilustrativas (vindas do Lovable) — trocar por fotos reais/drone
 - [ ] Seção "Memórias de quem viveu" (#memorias): 3 blocos de foto/vídeo e 3 depoimentos são placeholders — substituir pelas provas sociais reais
 - [ ] Excursão de 10/12: confirmar destino e data

@@ -281,8 +281,10 @@ svg { flex-shrink: 0; }
 .ticker-item { padding: 13px 0; font-size: 15px; font-weight: var(--weight-big); white-space: nowrap; }
 .ticker-dot { padding-inline: 28px; font-size: 12px; opacity: .7; }
 @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.ticker:hover { background: #EDC874; }
-.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-link { display: block; color: inherit; text-decoration: none; cursor: pointer; }
+.ticker-link:focus-visible { outline: 3px solid var(--navy); outline-offset: -3px; }
+.ticker:hover, .ticker:focus-within { background: #EDC874; }
+.ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
 @media (max-width: 700px) {
   .ticker-item { padding: 10px 0; font-size: 13px; }
   .ticker-dot { padding-inline: 20px; }

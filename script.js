@@ -5,7 +5,7 @@
 // 1) COLOQUE AQUI O WHATSAPP REAL (só números, com 55 + DDD).
 //    Exemplo: "5575999998888". Enquanto estiver vazio, o WhatsApp
 //    abre e a pessoa escolhe o contato manualmente.
-const WHATSAPP_NUMERO = "";
+const WHATSAPP_NUMERO = "5575987105253";
 
 // 2) Todo botão com o atributo data-whats abre o WhatsApp
 //    já com a mensagem escrita nesse atributo.
