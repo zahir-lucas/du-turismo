@@ -81,7 +81,7 @@ svg { flex-shrink: 0; }
 
 /* Hero (topo com foto) */
 .hero, .hero h1, .hero .btn { font-family: var(--font-hero); }
-.hero { --ticker-h: 50px; background: var(--primary); color: var(--on-photo); align-items: flex-start; display: flex; position: relative; overflow: hidden; }
+.hero { --ticker-h: 50px; background: var(--primary) url("media/hero.jpg") 60% center / cover no-repeat; color: var(--on-photo); align-items: flex-start; display: flex; position: relative; overflow: hidden; }
 .hero::after { content: ""; background: linear-gradient(90deg, var(--photo-shade), var(--photo-clear)); position: absolute; inset: 0; }
 /* o bloco de texto termina a uma distância fixa (28–36px) acima do letreiro, que ocupa --ticker-h no rodapé do hero */
 .hero-content { z-index: 1; padding-block: clamp(44px, 5.5vw, 72px) calc(var(--ticker-h) + clamp(28px, 3vw, 36px)); position: relative; }
