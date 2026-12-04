@@ -82,6 +82,7 @@ svg { flex-shrink: 0; }
 /* Hero (topo com foto) */
 .hero, .hero h1, .hero .btn { font-family: var(--font-hero); }
 .hero { --ticker-h: 50px; background: var(--primary) url("media/hero.jpg") 60% center / cover no-repeat; color: var(--on-photo); align-items: flex-start; display: flex; position: relative; overflow: hidden; }
+.hero-video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% center; }
 .hero::after { content: ""; background: linear-gradient(90deg, var(--photo-shade), var(--photo-clear)); position: absolute; inset: 0; }
 /* o bloco de texto termina a uma distância fixa (28–36px) acima do letreiro, que ocupa --ticker-h no rodapé do hero */
 .hero-content { z-index: 1; padding-block: clamp(44px, 5.5vw, 72px) calc(var(--ticker-h) + clamp(28px, 3vw, 36px)); position: relative; }
@@ -413,6 +414,7 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (hover: none) { .testi-nav { display: none; } }
 @media (max-width: 768px) {
   .social-section .container-du { --gutter: 24px; }
+  .testi-nav { display: none; }
   .testi { --testi-h: 280px; margin-inline: calc(var(--gutter) * -1); }
   .testi-track { padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
 }
@@ -504,6 +506,7 @@ body:has(dialog[open]) { overflow: hidden; }
 /* Quem prefere menos movimento no sistema */
 @media (prefers-reduced-motion: reduce) {
   .final-cta-video { display: none; }
+  .hero-video { display: none; }
   .tour-modal[open] { animation: none; }
   html { scroll-behavior: auto; }
   .scroll-enter, .stagger-item { opacity: 1; transform: none; }
