@@ -159,7 +159,10 @@ svg { flex-shrink: 0; }
 .faq-answer { color: var(--muted-foreground); line-height: 1.8; font-size: 14px; padding-bottom: 16px; }
 
 /* CTA final */
-.final-cta { background: var(--primary); color: var(--primary-foreground); text-align: center; padding: 65px 20px; }
+.final-cta { position: relative; overflow: hidden; isolation: isolate; background: var(--primary); color: var(--primary-foreground); text-align: center; padding: clamp(56px, 8vw, 88px) 20px; }
+/* vídeo de fundo + camada azul-marinho por cima para o texto continuar legível */
+.final-cta-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.final-cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(15 36 71 / .78), rgb(15 36 71 / .68) 50%, rgb(15 36 71 / .82)); }
 .final-cta h2 { max-width: 570px; margin: 0 auto 16px; font-size: 40px; font-weight: var(--weight-big); line-height: 1.2; }
 .final-cta p { opacity: .8; margin-bottom: 25px; font-size: 14px; }
 
@@ -436,6 +439,7 @@ svg { flex-shrink: 0; }
 
 /* Quem prefere menos movimento no sistema */
 @media (prefers-reduced-motion: reduce) {
+  .final-cta-video { display: none; }
   html { scroll-behavior: auto; }
   .scroll-enter, .stagger-item { opacity: 1; transform: none; }
   .hero h1 span { color: var(--gold); background: none; }

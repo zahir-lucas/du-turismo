@@ -36,3 +36,6 @@ Qualquer elemento com `data-whats="mensagem"` abre `wa.me/<número>?text=<mensag
 - Dados da excursão vieram da imagem de referência enviada pelo usuário; demais valores, da tabela de @duturismo_msp (04/12/2026). Para mudar um preço, editar `.tour-price-value` do card.
 - Fotos: cada card aponta para `media/<nome>.jpg` (excursao, island, privativo, beach, quadriciclo, buggy, jetski). Sem o arquivo, o `script.js` (item 4c) mostra "Foto em breve".
 - Responsivo: 4 colunas no desktop; ≤1100px apresentação em cima; ≤900px 2 colunas; ≤768px carrossel horizontal com `scroll-snap`.
+
+## Vídeo de fundo (CTA final)
+- Seção "Sua viagem para Morro começa com uma mensagem." usa `media/mensagem-fundo.mp4` (mudo, loop, sem áudio, vertical 512×910) com poster `media/mensagem-fundo.jpg` e camada azul-marinho por cima. Oculto com `prefers-reduced-motion`. Para trocar, substituir os dois arquivos mantendo os nomes.
