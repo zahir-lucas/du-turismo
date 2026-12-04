@@ -395,7 +395,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 
 /* ---------- Memórias: carrossel de depoimentos (prints de WhatsApp) ---------- */
-.testi { --testi-h: clamp(340px, 44vw, 460px); position: relative; }
+.testi { --testi-h: clamp(260px, 30vw, 340px); position: relative; }
 .testi-track { display: flex; gap: 14px; margin: 0; padding: 4px 4px 16px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 4px; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; -webkit-overflow-scrolling: touch; }
 .testi-track:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 12px; }
 .testi-item { flex: none; height: var(--testi-h); scroll-snap-align: start; }
@@ -413,7 +413,7 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (hover: none) { .testi-nav { display: none; } }
 @media (max-width: 768px) {
   .social-section .container-du { --gutter: 24px; }
-  .testi { --testi-h: 380px; margin-inline: calc(var(--gutter) * -1); }
+  .testi { --testi-h: 280px; margin-inline: calc(var(--gutter) * -1); }
   .testi-track { padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
 }
 @media (max-width: 700px) { .social-section .container-du { --gutter: 20px; } .testi-hint { margin-top: 0; } }

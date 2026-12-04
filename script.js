@@ -104,6 +104,28 @@ document.querySelectorAll(".testi").forEach((bloco) => {
   trilho.addEventListener("scroll", atualizar, { passive: true });
   window.addEventListener("resize", atualizar);
   atualizar();
+
+  // Rolagem automática: a cada 3s avança 1 print; no fim volta ao começo
+  const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduzir) return;                                         // quem pede menos movimento não recebe autoplay
+  let pausado = false, visivel = false, retomar;
+  const avancar = () => {
+    if (pausado || !visivel || document.getElementById("testi-lightbox")?.open) return;
+    const item = trilho.querySelector(".testi-item");
+    const fim = trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 8;
+    if (fim) trilho.scrollTo({ left: 0 });
+    else trilho.scrollBy({ left: item.offsetWidth + 14 });
+  };
+  setInterval(avancar, 3000);
+  const pausar = () => { pausado = true; clearTimeout(retomar); };
+  const voltar = (ms = 0) => { clearTimeout(retomar); retomar = setTimeout(() => (pausado = false), ms); };
+  bloco.addEventListener("mouseenter", pausar);                // mouse em cima = pausa
+  bloco.addEventListener("mouseleave", () => voltar(500));
+  bloco.addEventListener("touchstart", pausar, { passive: true });
+  bloco.addEventListener("touchend", () => voltar(4000), { passive: true });
+  bloco.addEventListener("focusin", pausar);
+  bloco.addEventListener("focusout", () => voltar(500));
+  new IntersectionObserver(([e]) => (visivel = e.isIntersecting), { threshold: 0.3 }).observe(bloco);
 });
 
 const lightbox = document.getElementById("testi-lightbox");
