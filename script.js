@@ -48,8 +48,15 @@ document
 const videoDoTopo = document.querySelector(".hero-video");
 if (videoDoTopo) {
   // O erro de arquivo dispara no <source>, não no <video>.
+  // Só a última fonte (a de fallback) decide: se a do celular falhar,
+  // o navegador tenta a do desktop antes de desistir.
+  const fontes = videoDoTopo.querySelectorAll("source");
   const remover = () => videoDoTopo.remove();
-  videoDoTopo.querySelector("source").addEventListener("error", remover);
+  fontes[fontes.length - 1].addEventListener("error", remover);
+  // Celular: a capa (poster) também é a versão vertical.
+  if (window.matchMedia("(max-width: 700px)").matches) {
+    videoDoTopo.poster = "media/hero-praia-mobile-poster.jpg";
+  }
   // Se o arquivo falhou antes deste script rodar (ex.: arquivo local ausente),
   // o evento já passou. NETWORK_NO_SOURCE (3) indica que nenhuma fonte serviu.
   if (videoDoTopo.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) remover();
