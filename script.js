@@ -43,25 +43,6 @@ document
     });
   });
 
-// 4b) Vídeo de fundo do topo: se não carregar, remove o elemento e a
-//     foto de fundo continua visível no lugar.
-const videoDoTopo = document.querySelector(".hero-video");
-if (videoDoTopo) {
-  // O erro de arquivo dispara no <source>, não no <video>.
-  // Só a última fonte (a de fallback) decide: se a do celular falhar,
-  // o navegador tenta a do desktop antes de desistir.
-  const fontes = videoDoTopo.querySelectorAll("source");
-  const remover = () => videoDoTopo.remove();
-  fontes[fontes.length - 1].addEventListener("error", remover);
-  // Celular: a capa (poster) também é a versão vertical.
-  if (window.matchMedia("(max-width: 700px)").matches) {
-    videoDoTopo.poster = "media/hero-praia-mobile-poster.jpg";
-  }
-  // Se o arquivo falhou antes deste script rodar (ex.: arquivo local ausente),
-  // o evento já passou. NETWORK_NO_SOURCE (3) indica que nenhuma fonte serviu.
-  if (videoDoTopo.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) remover();
-}
-
 // 5) Ao rolar: barra dourada de progresso e cabeçalho que encolhe.
 //    requestAnimationFrame junta várias rolagens em um só desenho por quadro.
 const barra = document.querySelector(".scroll-progress");
