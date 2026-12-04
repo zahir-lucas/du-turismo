@@ -89,6 +89,8 @@ svg { flex-shrink: 0; }
 .eyebrow { text-transform: uppercase; letter-spacing: 2px; align-items: center; gap: 8px; font-size: 11px; font-weight: var(--weight-small); display: flex; }
 .hero .eyebrow { color: var(--on-photo); margin-bottom: clamp(12px, 1.5vw, 16px); }
 .hero h1 { max-width: 640px; margin: 0 0 clamp(12px, 1.6vw, 16px); font-size: 56px; font-weight: var(--weight-big); line-height: 1.07; }
+.hero h1 .h1-poppins { font-family: "Poppins", sans-serif; font-weight: 700; }
+.hero h1 .h1-baskerville { font-family: "Libre Baskerville", Georgia, serif; font-weight: 700; font-size: .92em; }
 .hero h1 span { color: var(--sun); display: block; max-width: 560px; margin-top: clamp(6px, .8vw, 8px); font-size: .7em; line-height: 1.12; text-wrap: balance; }
 .hero-subtitle { max-width: 415px; margin-bottom: clamp(18px, 2.2vw, 24px); font-size: 17px; line-height: 1.65; }
 .booking-large { height: 52px; padding-inline: 25px; font-size: 14px; }
