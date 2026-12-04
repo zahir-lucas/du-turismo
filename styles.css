@@ -294,18 +294,18 @@ svg { flex-shrink: 0; }
 
 
 /* ---------- Passeios: "Pacotes e valores" (faixa azul-marinho + cards brancos) ---------- */
-.tours-section { background: var(--navy); color: #fff; }
+.tours-section { background: #fff; color: var(--navy); }
 .tours-layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); column-gap: 44px; align-items: start; }
 .tours-intro { position: sticky; top: 110px; }
-.tours-eyebrow { color: var(--gold); margin-bottom: 16px; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+.tours-eyebrow { color: #B8923A; margin-bottom: 16px; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
 .tours-intro h2 { margin: 0 0 12px; font-family: "Cinzel", serif; font-size: 46px; font-weight: 800; line-height: .98; text-transform: uppercase; }
-.tours-script { margin: 0 0 18px; color: var(--gold); font-family: "Allura", cursive; font-size: 36px; line-height: 1; }
-.tours-lead { margin: 0 0 28px; color: rgb(255 255 255 / .75); font-size: 14px; line-height: 1.75; }
+.tours-script { margin: 0 0 18px; color: #B8923A; font-family: "Allura", cursive; font-size: 36px; line-height: 1; }
+.tours-lead { margin: 0 0 28px; color: var(--muted-foreground); font-size: 14px; line-height: 1.75; }
 .tour-cta { height: 46px; padding-inline: 26px; gap: 10px; font-size: 13px; }
-.tours-note { grid-column: 2; margin: 22px 0 0; color: rgb(255 255 255 / .6); font-size: 11px; }
+.tours-note { grid-column: 2; margin: 22px 0 0; color: var(--muted-foreground); font-size: 11px; }
 
 .tour-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.tour-card { display: flex; flex-direction: column; overflow: hidden; border: 2px solid transparent; border-radius: 16px; background: #fff; color: var(--navy); box-shadow: 0 12px 30px rgb(0 0 0 / .25); }
+.tour-card { display: flex; flex-direction: column; overflow: hidden; border: 2px solid #E3E8F0; border-radius: 16px; background: #fff; color: var(--navy); box-shadow: 0 8px 24px rgb(15 36 71 / .08); }
 .tour-card.is-featured { border-color: var(--gold); }
 .tour-image-wrap { position: relative; height: 148px; overflow: hidden; background: #1E3F7A; }
 .tour-image { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
