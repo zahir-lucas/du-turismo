@@ -370,9 +370,11 @@ svg { flex-shrink: 0; }
 .tour-modal::backdrop { background: rgb(15 36 71 / .72); }
 .tour-modal[open] { animation: modal-in .25s ease-out; }
 @keyframes modal-in { from { opacity: 0; transform: translateY(14px) scale(.98); } }
-.tour-modal-box { position: relative; max-height: inherit; padding: clamp(24px, 4vw, 34px); overflow-y: auto; overscroll-behavior: contain; font-size: 14px; line-height: 1.7; }
+.tour-modal-box { --modal-pad: clamp(24px, 4vw, 34px); position: relative; max-height: inherit; padding: var(--modal-pad); overflow-y: auto; overscroll-behavior: contain; font-size: 14px; line-height: 1.7; }
 .tour-modal-box p { margin: 0 0 12px; color: var(--muted-foreground); }
-.tour-modal-close { position: absolute; top: 12px; right: 14px; width: 36px; height: 36px; border-radius: 50%; background: #F1F4F9; color: var(--navy); font-size: 22px; line-height: 1; cursor: pointer; }
+/* foto no topo da janela: sangra até as bordas da caixa */
+.tour-modal-photo { display: block; max-width: none; width: calc(100% + var(--modal-pad) * 2); height: clamp(170px, 32vw, 230px); margin: calc(var(--modal-pad) * -1) calc(var(--modal-pad) * -1) 20px; object-fit: cover; object-position: 50% 40%; }
+.tour-modal-close { position: absolute; top: 12px; right: 14px; z-index: 1; width: 36px; height: 36px; border-radius: 50%; background: rgb(255 255 255 / .92); box-shadow: 0 2px 8px rgb(0 0 0 / .2); color: var(--navy); font-size: 22px; line-height: 1; cursor: pointer; }
 .tour-modal-close:hover { background: #E3E8F0; }
 .tour-modal-eyebrow { margin: 0 0 8px !important; color: #B8923A !important; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
 .tour-modal h3 { margin: 0 40px 12px 0; font-size: clamp(22px, 3.4vw, 28px); font-weight: 700; line-height: 1.2; }
