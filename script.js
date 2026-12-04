@@ -43,6 +43,18 @@ document
     });
   });
 
+// 4b) Vídeo de fundo do topo: se não carregar, remove o elemento e a
+//     foto de fundo continua visível no lugar.
+const videoDoTopo = document.querySelector(".hero-video");
+if (videoDoTopo) {
+  // O erro de arquivo dispara no <source>, não no <video>.
+  const remover = () => videoDoTopo.remove();
+  videoDoTopo.querySelector("source").addEventListener("error", remover);
+  // Se o arquivo falhou antes deste script rodar (ex.: arquivo local ausente),
+  // o evento já passou. NETWORK_NO_SOURCE (3) indica que nenhuma fonte serviu.
+  if (videoDoTopo.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) remover();
+}
+
 // 5) Ao rolar: barra dourada de progresso e cabeçalho que encolhe.
 //    requestAnimationFrame junta várias rolagens em um só desenho por quadro.
 const barra = document.querySelector(".scroll-progress");

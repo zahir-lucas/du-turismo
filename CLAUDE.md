@@ -29,3 +29,9 @@ Qualquer elemento com `data-whats="mensagem"` abre `wa.me/<número>?text=<mensag
 - Os botões eram componentes shadcn/Tailwind; viraram as classes `.btn`, `.btn-action`, `.btn-outline`, `.btn-link`.
 - Só a mensagem dos passeios ("Olá! Vim pelo site e quero reservar o passeio: X") veio do código original; as mensagens dos outros botões foram escritas na cópia (NOTA: texto estimado).
 - O selo "Edit with Lovable" foi removido.
+
+## Vídeo de fundo do topo (hero)
+- Arquivo: `media/hero-praia.mp4` (1280px, 24 fps, sem áudio, ~1,4 MB). Capa: `media/hero-praia-poster.jpg`. Origem: `DJI_0448.MP4` (1080p, 86 MB, 22 s), recomprimido com ffmpeg (H.264, CRF 30).
+- Camadas do topo: foto (`.hero-photo`) → vídeo (`.hero-video`) → camada azul-marinho (`.hero::after`, opacidade 0,82 → 0,72) → conteúdo.
+- Se o vídeo não carregar, o script (`script.js`, item 4b) remove o elemento e a foto continua. Com "reduzir movimento" ativo, o CSS esconde o vídeo.
+- Para trocar o vídeo, substitua o `.mp4` mantendo o nome, ou ajuste o `<source>` no HTML.

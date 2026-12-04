@@ -83,7 +83,9 @@ svg { flex-shrink: 0; }
 .hero, .hero h1, .hero .btn { font-family: var(--font-hero); }
 .hero { min-height: 620px; background: var(--primary); color: var(--on-photo); align-items: center; display: flex; position: relative; overflow: hidden; }
 .hero-photo { object-fit: cover; object-position: center 55%; width: 100%; height: 100%; position: absolute; inset: 0; }
-.hero::after { content: ""; background: linear-gradient(90deg, var(--photo-shade), var(--photo-clear)); position: absolute; inset: 0; }
+/* Camada azul-marinho por cima do vídeo (opacidade 0.82 → 0.72), para o vídeo ficar como textura */
+.hero::after { content: ""; background: linear-gradient(90deg, rgb(15 36 71 / .82), rgb(15 36 71 / .72)); position: absolute; inset: 0; }
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; z-index: 0; pointer-events: none; }
 .hero-content { z-index: 1; padding-block: 48px 76px; position: relative; }
 .eyebrow { text-transform: uppercase; letter-spacing: 2px; align-items: center; gap: 8px; font-size: 11px; font-weight: var(--weight-small); display: flex; }
 .hero .eyebrow { color: var(--on-photo); margin-bottom: 22px; }
@@ -227,7 +229,8 @@ svg { flex-shrink: 0; }
   .header-inner::after { content: "MORRO DE SÃO PAULO · BA"; letter-spacing: 1px; text-align: right; max-width: 100px; color: var(--muted-foreground); font-size: 8px; }
   .hero { align-items: center; min-height: 570px; }
   .hero-photo { object-position: 60% center; }
-  .hero::after { background: linear-gradient(90deg, var(--photo-shade), color-mix(in oklch, var(--photo-shade) 55%, transparent)); }
+  .hero::after { background: linear-gradient(90deg, rgb(15 36 71 / .82), rgb(15 36 71 / .72)); }
+  .hero-video { object-position: 60% center; }
   .hero-content { padding: 35px 0 65px; }
   .hero h1 { max-width: 360px; font-size: 37px; line-height: 1.12; }
   .hero .eyebrow { letter-spacing: 1.5px; font-size: 9px; }
@@ -393,6 +396,7 @@ svg { flex-shrink: 0; }
 /* Quem prefere menos movimento no sistema */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .hero-video { display: none; }
   .scroll-enter, .stagger-item { opacity: 1; transform: none; }
   .hero h1 span { color: var(--gold); background: none; }
   .mobile-booking { transform: none !important; }
