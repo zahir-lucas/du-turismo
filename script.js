@@ -79,3 +79,12 @@ if (botaoDoTopo) {
 
 // 4) Ano do rodapé sempre atualizado.
 document.getElementById("ano").textContent = new Date().getFullYear();
+
+// 7) Janela "Ver mais informações" dos passeios (usa o elemento <dialog> do navegador)
+document.querySelectorAll("[data-modal]").forEach((botao) => {
+  const janela = document.getElementById(botao.dataset.modal);
+  if (!janela) return;
+  botao.addEventListener("click", () => janela.showModal());          // abre por cima de tudo
+  janela.querySelector("[data-close]").addEventListener("click", () => janela.close());
+  janela.addEventListener("click", (e) => { if (e.target === janela) janela.close(); }); // clique fora fecha
+});

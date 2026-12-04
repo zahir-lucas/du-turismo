@@ -77,6 +77,7 @@
             <h3>Volta à Ilha</h3>
             <div class="tour-meta"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Dia inteiro</span></div>
             <div class="tour-price"><span class="tour-price-value">R$ 350,00</span></div>
+            <button type="button" class="tour-more" data-modal="info-volta-ilha" aria-haspopup="dialog">Ver mais informações</button>
             <button class="btn btn-action tour-button" data-whats="Olá! Vim pelo site e quero reservar o passeio: Volta à Ilha"><span>Reservar</span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           </div>
         </article>
@@ -339,6 +340,40 @@
 <div class="mobile-booking">
   <button class="btn btn-action" data-whats="Olá! Vim pelo site e quero reservar um passeio."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.8a8.5 8.5 0 1 1 16.2-4Z"></path><path d="M8.1 7.1c-.8.3-1.1 1.5-.7 2.5 1.2 3.2 3.5 5.5 6.7 6.2 1.1.3 2.3-.5 2.5-1.3l-2.5-1.4-1 1c-1.7-.8-2.9-1.9-3.6-3.5l.8-1.1-1.2-2.5Z"></path></svg>Reservar agora<svg aria-hidden="true"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></button>
 </div>
+
+  <!-- JANELA DE DETALHES: Volta à Ilha de Lancha (abre pelo botão "Ver mais informações") -->
+  <dialog class="tour-modal" id="info-volta-ilha" aria-labelledby="info-volta-ilha-titulo">
+    <div class="tour-modal-box">
+      <button type="button" class="tour-modal-close" data-close aria-label="Fechar">×</button>
+      <p class="tour-modal-eyebrow">Passeio · Dia inteiro</p>
+      <h3 id="info-volta-ilha-titulo">Volta à Ilha de Lancha</h3>
+      <p class="tour-modal-lead"><strong>Um dia inteiro pelos lugares mais bonitos do arquipélago de Tinharé.</strong></p>
+      <p>Garapuá, Moreré, Boipeba, Cairu e mais: em um só dia você passa por piscinas naturais de água cristalina, praias quase intocadas e vilarejos históricos. É o passeio mais completo saindo de Morro de São Paulo.</p>
+
+      <h4>Roteiro do dia</h4>
+      <ul class="tour-modal-list">
+        <li><span aria-hidden="true">🐠</span><span><strong>Piscinas de Garapuá e Moreré:</strong> água rasa e transparente para nadar no meio dos peixes</span></li>
+        <li><span aria-hidden="true">🏝️</span><span><strong>Ilha de Boipeba:</strong> parada longa para almoço pé na areia (opcional) e banho de mar</span></li>
+        <li><span aria-hidden="true">🦪</span><span><strong>Ostras de Canavieiras:</strong> ostras frescas direto da comunidade de pescadores</span></li>
+        <li><span aria-hidden="true">⛪</span><span><strong>Centro histórico de Cairu:</strong> casarões e igrejas centenárias</span></li>
+        <li><span aria-hidden="true">🌅</span><span><strong>Volta para Morro</strong> no fim da tarde</span></li>
+      </ul>
+
+      <h4>Informações rápidas</h4>
+      <ul class="tour-modal-chips">
+        <li><span aria-hidden="true">⏱</span> Cerca de 8 horas</li>
+        <li><span aria-hidden="true">🕘</span> Saída pela manhã (o horário depende da maré)</li>
+        <li><span aria-hidden="true">👨‍👩‍👧</span> Bom para famílias, casais e grupos</li>
+      </ul>
+
+      <div class="tour-modal-incl">
+        <p><strong>O que está incluso:</strong> guia, lancha com som bluetooth e cooler para as suas bebidas.</p>
+        <p><strong>Não incluso:</strong> almoço e bebidas.</p>
+      </div>
+
+      <button type="button" class="btn btn-action tour-modal-cta" data-whats="Olá! Vim pelo site e quero reservar o passeio: Volta à Ilha de Lancha"><span>Reservar pelo WhatsApp</span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+    </div>
+  </dialog>
 
 <script src="script.js"></script>
 </body>
