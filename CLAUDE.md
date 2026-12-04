@@ -32,7 +32,7 @@ Qualquer elemento com `data-whats="mensagem"` abre `wa.me/<número>?text=<mensag
 
 ## Passeios e preços
 - Seção #passeios no estilo "Pacotes e valores": fundo branco com letras azul-marinho, coluna de apresentação à esquerda (botão "Montar orçamento") e cards brancos à direita. Tudo em Montserrat (padrão do site).
-- 7 cards, nesta ordem: Volta à Ilha R$ 350,00 · Excursão Xique-Xique → Morro (destaque dourado, R$ 960,00/pessoa, ida 10/12 volta 13/12) · Passeio Privativo (sob consulta) · Gamboa R$ 100,00 · Quadriciclo R$ 700,00 · Buggy R$ 700,00 · Jet Ski a combinar.
+- 7 cards, nesta ordem: Volta à Ilha R$ 350,00 · Excursão Xique-Xique → Morro (destaque dourado, R$ 960,00/pessoa, ida 10/12 volta 13/12) · Passeio Privativo (a partir de R$ 2.500 a lancha) · Gamboa R$ 100,00 · Quadriciclo R$ 700,00 · Buggy R$ 700,00 · Jet Ski a combinar.
 - Dados da excursão vieram da imagem de referência enviada pelo usuário; demais valores, da tabela de @duturismo_msp (04/12/2026). Para mudar um preço, editar `.tour-price-value` do card.
 - Fotos: cada card aponta para `media/<nome>.jpg` (excursao, island, privativo, beach, quadriciclo, buggy, jetski). Sem o arquivo, o `script.js` (item 4c) mostra "Foto em breve".
 - Responsivo: 4 colunas no desktop; ≤1100px apresentação em cima; ≤900px 2 colunas; ≤768px carrossel horizontal com `scroll-snap`.

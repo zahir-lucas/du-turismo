@@ -320,6 +320,7 @@ svg { flex-shrink: 0; }
 .tour-price-value { color: var(--navy); font-size: 22px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
 .tour-price-value.is-text { font-size: 16px; }
 .tour-price-note { color: var(--muted-foreground); font-size: 11px; }
+.tour-price-from { flex-basis: 100%; }
 .tour-card .tour-button { width: 100%; height: 38px; margin-top: 14px; gap: 8px; font-size: 12px; }
 .tour-card .tour-button, .tour-cta { border-radius: 999px; background: linear-gradient(100deg, #F3DC9A 0%, #E4B95B 50%, #C99B3A 100%); color: var(--navy); font-weight: 700; }
 .tour-card .tour-button:hover, .tour-cta:hover { background: linear-gradient(100deg, #F6E3AB 0%, #EAC66F 50%, #D2A745 100%); }
