@@ -295,11 +295,10 @@ svg { flex-shrink: 0; }
 
 /* ---------- Passeios: "Pacotes e valores" (faixa azul-marinho + cards brancos) ---------- */
 .tours-section { background: #fff; color: var(--navy); }
-.tours-layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); column-gap: 44px; align-items: start; }
+.tours-layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); column-gap: 40px; align-items: start; }
 .tours-intro { position: sticky; top: 110px; }
 .tours-eyebrow { color: #B8923A; margin-bottom: 16px; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
-.tours-intro h2 { margin: 0 0 12px; font-size: 40px; font-weight: 700; line-height: 1.05; letter-spacing: -.5px; text-transform: uppercase; }
-.tours-script { margin: 0 0 18px; color: #B8923A; font-size: 20px; font-weight: 700; line-height: 1.2; }
+.tours-intro h2 { margin: 0 0 18px; font-size: 32px; font-weight: 700; line-height: 1.05; letter-spacing: -.5px; text-transform: uppercase; }
 .tours-lead { margin: 0 0 28px; color: var(--muted-foreground); font-size: 14px; line-height: 1.75; }
 .tour-cta { height: 46px; padding-inline: 26px; gap: 10px; font-size: 13px; }
 .tours-note { grid-column: 2; margin: 22px 0 0; color: var(--muted-foreground); font-size: 11px; }
@@ -355,8 +354,7 @@ svg { flex-shrink: 0; }
   .tour-grid::-webkit-scrollbar { display: none; }
   .tour-card { flex: 0 0 calc((100vw - var(--gutter) - 12px) / 1.15); scroll-snap-align: start; scroll-snap-stop: always; }
   .tours-intro h2 { font-size: 30px; }
-  .tours-script { font-size: 18px; }
-}
+  }
 @media (max-width: 700px) {
   .tours-section { --gutter: 20px; }
 }
