@@ -9,23 +9,27 @@
   --font-sans: "DM Sans", sans-serif;
   --font-display: "Outfit", sans-serif;
 
-  --background: oklch(98.9% .006 90);
-  --foreground: oklch(28% .037 190);
-  --card: oklch(100% 0 0);
-  --primary: oklch(43% .082 192);            /* verde-petróleo */
-  --primary-foreground: oklch(100% 0 0);
-  --secondary: oklch(95.4% .024 181);        /* verde-água clarinho */
-  --muted-foreground: oklch(52% .025 187);
-  --action: oklch(70% .177 37);              /* laranja dos botões */
-  --action-hover: oklch(64% .18 35);
-  --action-foreground: oklch(100% 0 0);
-  --border: oklch(90% .015 180);
-  --sun: oklch(88% .15 85);                  /* amarelo de destaque */
-  --on-photo: oklch(100% 0 0);
+  /* Paleta da marca: azul-marinho #0F2447 + dourado #E4B95B */
+  --navy: #0F2447;
+  --gold: #E4B95B;
+
+  --background: #FBF9F4;                     /* branco levemente quente */
+  --foreground: #0F2447;                     /* texto principal em azul-marinho */
+  --card: #FFFFFF;
+  --primary: var(--navy);                    /* azul-marinho */
+  --primary-foreground: #FFFFFF;
+  --secondary: #EEF1F7;                      /* azul bem clarinho (fundos de seção) */
+  --muted-foreground: #5A6680;
+  --action: var(--gold);                     /* dourado dos botões */
+  --action-hover: #D4A645;
+  --action-foreground: var(--navy);          /* texto azul no botão dourado (melhor leitura) */
+  --border: #DFE3EC;
+  --sun: var(--gold);                        /* dourado de destaque */
+  --on-photo: #FFFFFF;
   --whatsapp: oklch(62% .17 151);
-  --photo-shade: oklch(20% .045 195 / .66);
-  --photo-clear: oklch(20% .045 195 / .05);
-  --shadow-soft: 0 8px 28px oklch(25% .04 185 / .07);
+  --photo-shade: rgb(15 36 71 / .70);
+  --photo-clear: rgb(15 36 71 / .05);
+  --shadow-soft: 0 8px 28px rgb(15 36 71 / .08);
 }
 
 /* ---------- 2. Base ---------- */

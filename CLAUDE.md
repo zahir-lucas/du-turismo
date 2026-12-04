@@ -11,7 +11,7 @@ Clonada do projeto Lovable "Screenshot to Pixel" em 04/12/2026 e reescrita como 
 
 ## Identidade
 - Fontes: Outfit (títulos) e DM Sans (texto), via Google Fonts
-- Verde-petróleo `--primary`, verde-água `--secondary`, laranja `--action` (botões), amarelo `--sun` (destaques), verde `--whatsapp`
+- Azul-marinho `#0F2447` (`--navy`/`--primary`), dourado `#E4B95B` (`--gold`/`--action`/`--sun`), azul clarinho `--secondary` (fundos), verde `--whatsapp`
 
 ## Como funcionam os botões de WhatsApp
 Qualquer elemento com `data-whats="mensagem"` abre `wa.me/<número>?text=<mensagem>`. O número fica em `WHATSAPP_NUMERO` no `script.js`.
