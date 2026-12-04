@@ -88,3 +88,33 @@ document.querySelectorAll("[data-modal]").forEach((botao) => {
   janela.querySelector("[data-close]").addEventListener("click", () => janela.close());
   janela.addEventListener("click", (e) => { if (e.target === janela) janela.close(); }); // clique fora fecha
 });
+
+// 8) Carrossel de depoimentos: setas (desktop) + clique para ampliar
+document.querySelectorAll(".testi").forEach((bloco) => {
+  const trilho = bloco.querySelector(".testi-track");
+  const anterior = bloco.querySelector(".testi-prev");
+  const proximo = bloco.querySelector(".testi-next");
+  const passo = () => trilho.clientWidth * 0.8;               // cada clique anda ~80% da largura visível
+  anterior.addEventListener("click", () => trilho.scrollBy({ left: -passo() }));
+  proximo.addEventListener("click", () => trilho.scrollBy({ left: passo() }));
+  const atualizar = () => {                                    // esconde a seta quando chega ao começo/fim
+    anterior.disabled = trilho.scrollLeft < 8;
+    proximo.disabled = trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 8;
+  };
+  trilho.addEventListener("scroll", atualizar, { passive: true });
+  window.addEventListener("resize", atualizar);
+  atualizar();
+});
+
+const lightbox = document.getElementById("testi-lightbox");
+if (lightbox) {
+  const foto = lightbox.querySelector("img");
+  document.querySelectorAll("[data-zoom]").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      foto.src = botao.dataset.zoom;
+      lightbox.showModal();
+    });
+  });
+  lightbox.querySelector("[data-close]").addEventListener("click", () => lightbox.close());
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
+}
