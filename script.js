@@ -43,6 +43,14 @@ document
     });
   });
 
+// 4c) Foto de passeio ainda não enviada: troca a imagem quebrada por
+//     um fundo azul-marinho com o aviso "Foto em breve" (classe no-photo).
+document.querySelectorAll(".tour-image").forEach((img) => {
+  const semFoto = () => img.closest(".tour-image-wrap").classList.add("no-photo");
+  img.addEventListener("error", semFoto);
+  if (img.complete && img.naturalWidth === 0) semFoto(); // o erro pode ter passado antes do script
+});
+
 // 5) Ao rolar: barra dourada de progresso e cabeçalho que encolhe.
 //    requestAnimationFrame junta várias rolagens em um só desenho por quadro.
 const barra = document.querySelector(".scroll-progress");

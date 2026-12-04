@@ -29,3 +29,9 @@ Qualquer elemento com `data-whats="mensagem"` abre `wa.me/<número>?text=<mensag
 - Os botões eram componentes shadcn/Tailwind; viraram as classes `.btn`, `.btn-action`, `.btn-outline`, `.btn-link`.
 - Só a mensagem dos passeios ("Olá! Vim pelo site e quero reservar o passeio: X") veio do código original; as mensagens dos outros botões foram escritas na cópia (NOTA: texto estimado).
 - O selo "Edit with Lovable" foi removido.
+
+## Passeios e preços
+- 7 cards na seção #passeios, nesta ordem: Volta à Ilha R$ 350,00 · Gamboa R$ 100,00 · Quadriciclo R$ 700,00 (duas pessoas) · Buggy R$ 700,00 (até quatro pessoas) · Jet Ski a combinar · Garapuá e Boipeba (valor sob consulta, não estão na tabela).
+- Fonte dos valores: tabela de preços postada em @duturismo_msp (print enviado em 04/12/2026). Se os valores mudarem, editar o `<span class="tour-price-value">` do card.
+- Fotos: cada card aponta para `media/<nome>.jpg` (island, beach, quadriciclo, buggy, jetski, palms, sea). Enquanto o arquivo não existir, o `script.js` (item 4c) mostra um fundo azul-marinho com "Foto em breve". Ao colocar a foto na pasta `media/` com o mesmo nome, ela aparece sozinha.
+- Celular (até 768px): carrossel horizontal com `scroll-snap`, igual ao de transfers.

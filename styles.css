@@ -117,17 +117,29 @@ svg { flex-shrink: 0; }
 
 /* Passeios */
 .tours-section { background: var(--secondary); }
-.tour-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; display: grid; }
+/* 7 cards: 4 por linha no desktop; a última linha fica centralizada */
+.tour-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.tour-card { flex: 0 0 calc((100% - 60px) / 4); display: flex; flex-direction: column; }
 .tour-card { background: var(--card); box-shadow: var(--shadow-soft); border-radius: 8px; overflow: hidden; }
 .tour-image-wrap { height: 210px; position: relative; overflow: hidden; background: var(--secondary); }
 .tour-image { object-fit: cover; width: 100%; height: 100%; transition: transform .5s; }
 .tour-card:hover .tour-image { transform: scale(1.04); }
 .popular { background: var(--sun); border-radius: 4px; align-items: center; gap: 5px; padding: 6px 9px; font-size: 10px; font-weight: var(--weight-small); display: flex; position: absolute; top: 14px; left: 14px; }
-.tour-body { padding: 21px; }
+.tour-body { padding: 21px; flex: 1; display: flex; flex-direction: column; }
 .tour-body h3 { margin: 0 0 6px; font-size: 23px; font-weight: var(--weight-big); }
 .tour-body p { color: var(--muted-foreground); min-height: 39px; font-size: 12px; line-height: 1.6; }
 .tour-detail { color: var(--muted-foreground); align-items: center; gap: 6px; margin-top: 11px; font-size: 11px; display: flex; }
 .tour-body .tour-button { width: 100%; height: 41px; margin-top: 22px; font-size: 11px; }
+.tour-price { margin-top: auto; padding-top: 14px; min-height: 62px; border-top: 1px solid var(--border); display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.tour-body .tour-detail:nth-of-type(2) { margin-bottom: 16px; }
+.tour-price-value { color: var(--primary); font-size: 24px; font-weight: var(--weight-big); line-height: 1.1; white-space: nowrap; }
+.tour-price-value.is-text { font-size: 14px; }
+.tour-price-note { color: var(--muted-foreground); font-size: 11px; }
+.tour-price + .tour-button { margin-top: 14px; }
+/* Sem foto ainda: fundo azul-marinho com aviso, no lugar do texto da imagem quebrada */
+.tour-image-wrap.no-photo { background: linear-gradient(135deg, var(--navy), #1B3A73); display: grid; place-items: center; }
+.tour-image-wrap.no-photo .tour-image { display: none; }
+.tour-image-wrap.no-photo::after { content: "Foto em breve"; color: rgb(255 255 255 / .7); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
 .section-footnote { text-align: center; color: var(--muted-foreground); margin-top: 24px; font-size: 11px; }
 
 /* Faixa da excursão */
@@ -208,7 +220,8 @@ svg { flex-shrink: 0; }
   .desktop-nav { gap: 18px; }
   .container-du { width: calc(100% - 48px); }
   .hero h1 { font-size: 50px; }
-  .tour-grid, .benefit-grid { grid-template-columns: repeat(2, 1fr); }
+  .benefit-grid { grid-template-columns: repeat(2, 1fr); }
+  .tour-card { flex-basis: calc((100% - 20px) / 2); }
   .faq-layout { gap: 40px; }
 }
 
@@ -240,7 +253,6 @@ svg { flex-shrink: 0; }
   .section-heading p { font-size: 13px; }
   .heading-row { display: block; }
   .heading-note { margin-top: 15px; }
-  .tour-grid { grid-template-columns: 1fr; gap: 22px; }
   .tour-image-wrap { height: 230px; }
   .tour-body { padding: 23px; }
   .tour-body p { min-height: 0; }
@@ -307,6 +319,28 @@ svg { flex-shrink: 0; }
 }
 @media (max-width: 700px) {
   #como-chegar { --gutter: 20px; }
+}
+
+
+/* ---------- Passeios: carrossel no celular (até 768px) ---------- */
+@media (max-width: 768px) {
+  .tours-section { --gutter: 24px; }
+  .tour-grid {
+    flex-wrap: nowrap; justify-content: flex-start; gap: 12px; overflow-x: auto;
+    margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 14px;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scroll-behavior: smooth;
+    overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .tour-grid::-webkit-scrollbar { display: none; }
+  .tour-card { flex: 0 0 calc((100vw - var(--gutter) - 12px) / 1.15); scroll-snap-align: start; scroll-snap-stop: always; }
+  .tour-image-wrap { height: 180px; }
+  .tour-body { padding: 18px; }
+  .tour-body h3 { font-size: 20px; }
+  .tour-body p { min-height: 0; }
+  .tour-price-value { font-size: 22px; }
+}
+@media (max-width: 700px) {
+  .tours-section { --gutter: 20px; }
 }
 
 /* ---------- Letreiro digital (base do hero) ---------- */
