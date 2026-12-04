@@ -31,7 +31,8 @@ Qualquer elemento com `data-whats="mensagem"` abre `wa.me/<número>?text=<mensag
 - O selo "Edit with Lovable" foi removido.
 
 ## Passeios e preços
-- 7 cards na seção #passeios, nesta ordem: Volta à Ilha R$ 350,00 · Gamboa R$ 100,00 · Quadriciclo R$ 700,00 (duas pessoas) · Buggy R$ 700,00 (até quatro pessoas) · Jet Ski a combinar · Garapuá e Boipeba (valor sob consulta, não estão na tabela).
-- Fonte dos valores: tabela de preços postada em @duturismo_msp (print enviado em 04/12/2026). Se os valores mudarem, editar o `<span class="tour-price-value">` do card.
-- Fotos: cada card aponta para `media/<nome>.jpg` (island, beach, quadriciclo, buggy, jetski, palms, sea). Enquanto o arquivo não existir, o `script.js` (item 4c) mostra um fundo azul-marinho com "Foto em breve". Ao colocar a foto na pasta `media/` com o mesmo nome, ela aparece sozinha.
-- Celular (até 768px): carrossel horizontal com `scroll-snap`, igual ao de transfers.
+- Seção #passeios no estilo "Pacotes e valores": faixa azul-marinho, coluna de apresentação à esquerda (título em Cinzel, "feito para você" em Allura, botão "Montar orçamento") e cards brancos à direita. Fontes serifadas só nesta seção.
+- 8 cards, nesta ordem: Excursão Xique-Xique → Morro (destaque dourado, R$ 960,00/pessoa, ida 10/12 volta 13/12) · Volta à Ilha R$ 350,00 · Semi-Terrestre (sob consulta) · Passeio Privativo (sob consulta) · Gamboa R$ 100,00 · Quadriciclo R$ 700,00 · Buggy R$ 700,00 · Jet Ski a combinar.
+- Dados da excursão vieram da imagem de referência enviada pelo usuário; demais valores, da tabela de @duturismo_msp (04/12/2026). Para mudar um preço, editar `.tour-price-value` do card.
+- Fotos: cada card aponta para `media/<nome>.jpg` (excursao, island, semi-terrestre, privativo, beach, quadriciclo, buggy, jetski). Sem o arquivo, o `script.js` (item 4c) mostra "Foto em breve".
+- Responsivo: 4 colunas no desktop; ≤1100px apresentação em cima; ≤900px 2 colunas; ≤768px carrossel horizontal com `scroll-snap`.
