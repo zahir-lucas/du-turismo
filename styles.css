@@ -357,7 +357,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
     overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
   .tour-grid::-webkit-scrollbar { display: none; }
-  .tour-card { flex: 0 0 calc((100vw - var(--gutter) - 12px) / 1.15); scroll-snap-align: start; scroll-snap-stop: always; }
+  .tour-card { flex: 0 0 calc((100vw - var(--gutter) - 12px) / 1.15); scroll-snap-stop: always; }
   .tours-intro h2 { font-size: 30px; }
   }
 @media (max-width: 700px) {
@@ -408,7 +408,8 @@ body:has(dialog[open]) { overflow: hidden; }
 
 /* ---------- Memórias: carrossel de depoimentos (prints de WhatsApp) ---------- */
 .testi { --testi-h: clamp(260px, 30vw, 340px); position: relative; }
-.testi-track { display: flex; gap: 14px; margin: 0; padding: 4px 4px 16px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 4px; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; -webkit-overflow-scrolling: touch; }
+.testi-track { display: flex; gap: 14px; margin: 0; padding: 4px 4px 16px; list-style: none; overflow-x: auto; scroll-padding-inline: 4px; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.testi-track::-webkit-scrollbar { display: none; }
 .testi-track:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 12px; }
 .testi-item { flex: none; height: var(--testi-h); scroll-snap-align: start; }
 .testi-slide { display: block; height: 100%; padding: 0; border: 1px solid var(--border); border-radius: 16px; background: #111; overflow: hidden; cursor: zoom-in; box-shadow: 0 8px 24px rgb(15 36 71 / .10); transition: transform .25s ease, box-shadow .25s ease; }
@@ -419,7 +420,6 @@ body:has(dialog[open]) { overflow: hidden; }
 .testi-nav:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .testi-prev { left: -14px; }
 .testi-next { right: -14px; }
-.testi-nav[disabled] { opacity: 0; pointer-events: none; }
 .testi-hint { margin: 4px 0 0; color: var(--muted-foreground); font-size: 11px; }
 @media (hover: hover) and (min-width: 701px) { .testi-slide:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgb(15 36 71 / .18); } }
 @media (hover: none) { .testi-nav { display: none; } }

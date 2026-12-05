@@ -89,43 +89,61 @@ document.querySelectorAll("[data-modal]").forEach((botao) => {
   janela.addEventListener("click", (e) => { if (e.target === janela) janela.close(); }); // clique fora fecha
 });
 
-// 8) Carrossel de depoimentos: setas (desktop) + clique para ampliar
+// 8) Carrossel de depoimentos INFINITO: anda sozinho, dá para arrastar, e volta ao início sem "pulo"
 document.querySelectorAll(".testi").forEach((bloco) => {
   const trilho = bloco.querySelector(".testi-track");
   const anterior = bloco.querySelector(".testi-prev");
   const proximo = bloco.querySelector(".testi-next");
-  const passo = () => trilho.clientWidth * 0.8;               // cada clique anda ~80% da largura visível
-  anterior.addEventListener("click", () => trilho.scrollBy({ left: -passo() }));
-  proximo.addEventListener("click", () => trilho.scrollBy({ left: passo() }));
-  const atualizar = () => {                                    // esconde a seta quando chega ao começo/fim
-    anterior.disabled = trilho.scrollLeft < 8;
-    proximo.disabled = trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 8;
-  };
-  trilho.addEventListener("scroll", atualizar, { passive: true });
-  window.addEventListener("resize", atualizar);
-  atualizar();
+  const originais = [...trilho.children];
 
-  // Rolagem automática: a cada 3s avança 1 print; no fim volta ao começo
+  // Truque do loop infinito: coloca uma CÓPIA da lista logo depois da original.
+  // Quando a rolagem termina a 1ª lista, voltamos para o começo — e a 2ª lista é idêntica, então ninguém percebe.
+  originais.forEach((li) => {
+    const copia = li.cloneNode(true);
+    copia.setAttribute("aria-hidden", "true");
+    copia.querySelector("button").tabIndex = -1;
+    trilho.appendChild(copia);
+  });
+  const tamanhoLista = () => trilho.children[originais.length].offsetLeft - trilho.children[0].offsetLeft;
+
   const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduzir) return;                                         // quem pede menos movimento não recebe autoplay
-  let pausado = false, visivel = false, retomar;
-  const avancar = () => {
-    if (pausado || !visivel || document.getElementById("testi-lightbox")?.open) return;
-    const item = trilho.querySelector(".testi-item");
-    const fim = trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 8;
-    if (fim) trilho.scrollTo({ left: 0 });
-    else trilho.scrollBy({ left: item.offsetWidth + 14 });
+  const VELOCIDADE = 45;                                       // pixels por segundo
+  let pos = trilho.scrollLeft, pausado = false, visivel = false, retomar, anterior_t = 0;
+
+  const dar_volta = () => {                                    // mantém a posição sempre dentro da 1ª lista (+ margem)
+    const L = tamanhoLista();
+    if (!L) return;
+    if (trilho.scrollLeft >= L) { trilho.scrollLeft -= L; pos = trilho.scrollLeft; }
+    else if (trilho.scrollLeft <= 0) { trilho.scrollLeft += L; pos = trilho.scrollLeft; }
   };
-  setInterval(avancar, 3000);
+  trilho.scrollLeft = 1; pos = 1;
+  trilho.addEventListener("scroll", () => { if (pausado) pos = trilho.scrollLeft; dar_volta(); }, { passive: true });
+
+  const quadro = (t) => {
+    const dt = Math.min((t - anterior_t) / 1000, 0.1);        // segundos desde o quadro anterior
+    anterior_t = t;
+    if (!pausado && visivel && !reduzir && !document.getElementById("testi-lightbox")?.open) {
+      pos += VELOCIDADE * dt;
+      trilho.scrollLeft = pos;
+      dar_volta();
+    }
+    requestAnimationFrame(quadro);
+  };
+  requestAnimationFrame(quadro);
+
+  const passo = () => trilho.clientWidth * 0.8;
+  anterior.addEventListener("click", () => trilho.scrollBy({ left: -passo(), behavior: "smooth" }));
+  proximo.addEventListener("click", () => trilho.scrollBy({ left: passo(), behavior: "smooth" }));
+
   const pausar = () => { pausado = true; clearTimeout(retomar); };
-  const voltar = (ms = 0) => { clearTimeout(retomar); retomar = setTimeout(() => (pausado = false), ms); };
+  const voltar = (ms) => { clearTimeout(retomar); retomar = setTimeout(() => { pos = trilho.scrollLeft; pausado = false; }, ms); };
   bloco.addEventListener("mouseenter", pausar);                // mouse em cima = pausa
-  bloco.addEventListener("mouseleave", () => voltar(500));
+  bloco.addEventListener("mouseleave", () => voltar(300));
   bloco.addEventListener("touchstart", pausar, { passive: true });
-  bloco.addEventListener("touchend", () => voltar(4000), { passive: true });
+  bloco.addEventListener("touchend", () => voltar(2500), { passive: true });
   bloco.addEventListener("focusin", pausar);
-  bloco.addEventListener("focusout", () => voltar(500));
-  new IntersectionObserver(([e]) => (visivel = e.isIntersecting), { threshold: 0.3 }).observe(bloco);
+  bloco.addEventListener("focusout", () => voltar(300));
+  new IntersectionObserver(([e]) => (visivel = e.isIntersecting), { threshold: 0.2 }).observe(bloco);
 });
 
 const lightbox = document.getElementById("testi-lightbox");

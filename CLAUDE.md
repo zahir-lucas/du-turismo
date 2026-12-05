@@ -45,5 +45,5 @@ Qualquer elemento com `data-whats="mensagem"` abre `wa.me/<número>?text=<mensag
 
 ## Memórias (depoimentos)
 - `#memorias` = carrossel `.testi` com 34 prints de WhatsApp em `media/depoimentos/01–34.jpg` (800px de largura, teclado cortado).
-- Scroll-snap horizontal; setas `.testi-prev/.testi-next` só em dispositivos com mouse; clique no print abre `#testi-lightbox` (`data-zoom`).
+- Carrossel INFINITO (script.js item 8): a lista é clonada e uma animação `requestAnimationFrame` (45 px/s) rola sozinha, voltando ao início sem pulo; pausa com mouse/toque/foco e retoma depois; dá para arrastar. Sem scroll-snap. Setas `.testi-prev/.testi-next` só em dispositivos com mouse; clique no print abre `#testi-lightbox` (`data-zoom`).
 - Para adicionar um depoimento: copie um `<li class="testi-item">` e troque o número do arquivo.
