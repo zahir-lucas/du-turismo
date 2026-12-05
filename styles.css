@@ -380,6 +380,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .tour-modal-box p { margin: 0 0 12px; color: var(--muted-foreground); }
 /* foto no topo da janela: sangra até as bordas da caixa */
 .tour-modal-photo { display: block; max-width: none; width: calc(100% + var(--modal-pad) * 2); height: clamp(150px, 30vw, 230px); margin: calc(var(--modal-pad) * -1) calc(var(--modal-pad) * -1) 20px; object-fit: cover; object-position: 50% 50%; }
+.tour-modal-photo--tall { height: clamp(190px, 42vw, 290px); }
+#info-buggy .tour-modal-photo { object-position: 50% 55%; }
 .tour-modal-close { position: absolute; top: 12px; right: 14px; z-index: 1; width: 36px; height: 36px; border-radius: 50%; background: rgb(255 255 255 / .92); box-shadow: 0 2px 8px rgb(0 0 0 / .2); color: var(--navy); font-size: 22px; line-height: 1; cursor: pointer; }
 .tour-modal-close:hover { background: #E3E8F0; }
 .tour-modal-eyebrow { margin: 0 0 8px !important; color: #B8923A !important; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
