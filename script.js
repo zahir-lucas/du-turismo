@@ -107,7 +107,7 @@ document.querySelectorAll(".testi").forEach((bloco) => {
   const tamanhoLista = () => trilho.children[originais.length].offsetLeft - trilho.children[0].offsetLeft;
 
   const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const VELOCIDADE = 45;                                       // pixels por segundo
+  const VELOCIDADE = 75;                                       // pixels por segundo
   let pos = trilho.scrollLeft, pausado = false, visivel = false, retomar, anterior_t = 0;
 
   const dar_volta = () => {                                    // mantém a posição sempre dentro da 1ª lista (+ margem)
