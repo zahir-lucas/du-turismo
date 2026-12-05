@@ -306,6 +306,9 @@ svg { flex-shrink: 0; }
 .tour-card.is-featured { border-color: var(--gold); }
 .tour-image-wrap { position: relative; height: 148px; overflow: hidden; background: #1E3F7A; }
 .tour-image { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.tour-image[src$="excursao.jpg"] { object-position: 50% 50%; }
+.tour-image-wrap:has(.tour-image[src$="excursao.jpg"]) .tour-badge { display: none; }
+@media (max-width: 700px) { .tour-image-wrap:has(.tour-image[src$="excursao.jpg"]) { height: auto; aspect-ratio: 4 / 3; } }
 .tour-card:hover .tour-image { transform: scale(1.04); }
 .tour-badge { position: absolute; top: 10px; left: 10px; padding: 6px 10px; border-radius: 999px; background: var(--gold); color: var(--navy); font-size: 10px; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; }
 .tour-body { display: flex; flex: 1; flex-direction: column; padding: 16px 16px 18px; }
