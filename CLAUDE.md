@@ -44,6 +44,6 @@ Qualquer elemento com `data-whats="mensagem"` abre `wa.me/<número>?text=<mensag
 - Os cards Volta à Ilha (`info-volta-ilha`) e Passeio Privativo (`info-privativo`) têm o botão `.tour-more[data-modal="info-volta-ilha"]`, que abre o `<dialog id="info-volta-ilha">` (fim do `index.html`) com roteiro, informações rápidas, incluso/não incluso e botão de WhatsApp. Para outro passeio: copiar o `<dialog>` com novo id e usar o mesmo id no `data-modal` do botão (o `script.js`, item 7, já cobre qualquer um).
 
 ## Memórias (depoimentos)
-- `#memorias` = carrossel `.testi` com 19 prints de WhatsApp em `media/depoimentos/01–19.jpg` (800px de largura, teclado cortado).
+- `#memorias` = carrossel `.testi` com 34 prints de WhatsApp em `media/depoimentos/01–34.jpg` (800px de largura, teclado cortado).
 - Scroll-snap horizontal; setas `.testi-prev/.testi-next` só em dispositivos com mouse; clique no print abre `#testi-lightbox` (`data-zoom`).
 - Para adicionar um depoimento: copie um `<li class="testi-item">` e troque o número do arquivo.
