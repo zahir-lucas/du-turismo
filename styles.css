@@ -114,7 +114,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 
 /* Transfers */
 .transfer-grid { grid-template-columns: repeat(3, 1fr); gap: 22px; display: grid; }
-.transfer-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 25px; position: relative; }
+.transfer-card { --pad: 25px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 25px; position: relative; }
 .transfer-top { justify-content: space-between; align-items: center; margin-bottom: 19px; display: flex; }
 .icon-tile { background: var(--secondary); width: 45px; height: 45px; color: var(--primary); border-radius: 8px; place-items: center; display: grid; }
 .tag { color: var(--primary); background: var(--secondary); border-radius: 4px; padding: 5px 9px; font-size: 10px; font-weight: var(--weight-small); }
@@ -277,6 +277,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
     flex: 0 0 calc((100vw - var(--gutter) - 12px) / 1.15);
     scroll-snap-align: start;
     scroll-snap-stop: always;
+    --pad: 18px;
     padding: 18px;
     display: flex;
     flex-direction: column;
@@ -542,3 +543,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .escassez{overflow-x:auto}
   .escassez-track{animation:none}
 }
+
+/* Foto no topo do card de transfer: encosta nas bordas do card (margem negativa = padding) */
+.transfer-photo{display:block;max-width:none;height:auto;width:calc(100% + var(--pad) * 2);margin:calc(var(--pad) * -1) calc(var(--pad) * -1) 18px;aspect-ratio:16/9;object-fit:cover;border-radius:7px 7px 0 0}
+.transfer-grid{align-items:start}  /* cards com alturas diferentes não esticam */
