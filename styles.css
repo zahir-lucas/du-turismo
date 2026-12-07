@@ -529,3 +529,16 @@ body:has(dialog[open]) { overflow: hidden; }
   .scroll-progress { display: none; }
   *, ::before, ::after { transition: none !important; animation: none !important; }
 }
+
+/* Faixa de escassez (marquee infinito, só CSS) */
+.escassez{background:var(--navy);color:#fff;overflow:hidden;border-block:1px solid rgb(228 185 91 / .4)}
+.escassez-track{display:flex;width:max-content;animation:escassez-rolar 40s linear infinite}
+.escassez:hover .escassez-track{animation-play-state:paused}
+.escassez-grupo{display:flex;flex-shrink:0;min-width:100vw;justify-content:space-around;list-style:none;margin:0;padding:0}
+.escassez-grupo li{display:flex;align-items:center;padding:12px 0;font-size:.85rem;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.escassez-grupo li::after{content:"•";color:var(--gold);margin:0 28px}
+@keyframes escassez-rolar{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){
+  .escassez{overflow-x:auto}
+  .escassez-track{animation:none}
+}
