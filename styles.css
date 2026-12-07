@@ -549,3 +549,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .transfer-grid{align-items:start}  /* cards com alturas diferentes não esticam */
 .transfer-info{margin:0 0 20px;font-size:13px;gap:9px}
 .transfer-photo[src$="catamara.jpg"]{object-position:50% 45%}
+
+/* Botão dos transfers: mesmo estilo dourado em pílula do "Montar orçamento" */
+.transfer-card .transfer-button{border-radius:999px;background:linear-gradient(100deg,#F3DC9A 0%,#E4B95B 50%,#C99B3A 100%);color:var(--navy);font-weight:700;justify-content:center;gap:8px;border:0}
+.transfer-card .transfer-button:hover{background:linear-gradient(100deg,#F6E3AB 0%,#EAC66F 50%,#D2A745 100%)}
