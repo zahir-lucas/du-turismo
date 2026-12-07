@@ -553,3 +553,20 @@ body:has(dialog[open]) { overflow: hidden; }
 /* Botão dos transfers: mesmo estilo dourado em pílula do "Montar orçamento" */
 .transfer-card .transfer-button{border-radius:999px;background:linear-gradient(100deg,#F3DC9A 0%,#E4B95B 50%,#C99B3A 100%);color:var(--navy);font-weight:700;justify-content:center;gap:8px;border:0}
 .transfer-card .transfer-button:hover{background:linear-gradient(100deg,#F6E3AB 0%,#EAC66F 50%,#D2A745 100%)}
+
+/* ---------- Responsividade: ajustes finais ---------- */
+.desktop-nav a { white-space: nowrap; }
+/* Tablet (701–900px): o menu de âncoras não cabe junto com logo + botão; some e o botão fica */
+@media (max-width: 900px) {
+  .desktop-nav { display: none; }
+}
+/* Telas de toque (ou estreitas): áreas clicáveis de pelo menos 44px */
+@media (pointer: coarse), (max-width: 900px) {
+  .btn, .header-booking, .tour-card .tour-button, .transfer-card .transfer-button { min-height: 44px; }
+  .tour-more { display: inline-flex; align-items: center; min-height: 44px; }
+  .btn-link, .heading-note, .heading-note a { display: inline-flex; align-items: center; min-height: 44px; }
+  .ticker-link { min-height: 44px; }
+}
+@media (pointer: coarse), (max-width: 900px) {
+  .footer-links a { min-height: 44px; }
+}
